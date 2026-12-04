@@ -65,3 +65,5 @@ li .delete:hover { color: #dc2626; background: #fef2f2; }
 
 .muted { color: #a1a1aa; text-align: center; margin-top: 1rem; }
 .hidden { display: none; }
+
+.error { color: #dc2626; background: #fef2f2; padding: 0.5rem 0.75rem; border-radius: 8px; margin: 1rem 0 0; }

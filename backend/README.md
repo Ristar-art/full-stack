@@ -41,9 +41,9 @@ A simple Express server that stores todos in a JSON file (`db.json`).
    PORT=4000 npm start
    ```
 
-   If you change the port, also update `API_URL` at the top of `frontend/app.js`.
+   If you change the port, also update the `/api` proxy target in `frontend/vite.config.js`.
 
-The server also serves the `frontend` folder, so opening http://localhost:3000 in your browser shows the todo app.
+The server also serves the built React app from `frontend/dist`. After running `npm run build` in `frontend/`, opening http://localhost:3000 shows the todo app. While developing the frontend, use the Vite dev server instead (see [`../frontend/README.md`](../frontend/README.md)).
 
 ## API
 

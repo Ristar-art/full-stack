@@ -20,8 +20,8 @@ app.use((req, res, next) => {
   next();
 });
 
-// Also serve the frontend, so http://localhost:3000 just works
-app.use(express.static(path.join(__dirname, "..", "frontend")));
+// Serve the built React app (run `npm run build` in frontend/ first)
+app.use(express.static(path.join(__dirname, "..", "frontend", "dist")));
 
 // --- tiny JSON "database" helpers ---
 async function readDb() {

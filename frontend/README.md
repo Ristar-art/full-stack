@@ -1,67 +1,79 @@
 # Todo Frontend
 
-A plain HTML, CSS and JavaScript todo list. There is no build step and nothing to install.
+A React todo list built with [Vite](https://vite.dev/).
 
 ## Requirements
 
-The backend must be running, because the frontend loads and saves todos through its API.
-See [`../backend/README.md`](../backend/README.md).
+- [Node.js](https://nodejs.org/) 20 or newer
+- The backend must be running, because the frontend loads and saves todos through its API.
+  See [`../backend/README.md`](../backend/README.md).
 
-## Getting started
+## Getting started (development)
 
-### Option 1: Let the backend serve it (easiest)
+Use two terminals.
 
-1. Start the backend:
+**Terminal 1: start the backend**
 
-   ```bash
-   cd backend
-   npm install
-   npm start
-   ```
+```bash
+cd backend
+npm install
+npm start
+```
 
-2. Open **http://localhost:3000** in your browser.
-
-That's it. The backend serves this folder automatically.
-
-### Option 2: Run it on its own
-
-Keep the backend running in one terminal. Then serve this folder with any static file server in a second terminal:
+**Terminal 2: start the frontend**
 
 ```bash
 cd frontend
-npx serve -l 5500 .
+npm install
+npm run dev
 ```
 
-Or with Python:
+Open **http://localhost:5173**. Changes to files in `src/` show up in the browser straight away.
+
+While developing, Vite forwards every request that starts with `/api` to the backend on
+http://localhost:3000 (see `vite.config.js`), so the React code just calls `/api/todos`.
+
+## Production build
+
+Build the app into the `dist/` folder:
 
 ```bash
 cd frontend
-python3 -m http.server 5500
+npm run build
 ```
 
-Or in VS Code, right-click `index.html` and choose **Open with Live Server** (needs the Live Server extension).
+Then start the backend. It serves the built app, so everything runs from one address:
 
-Then open the address the server prints, for example http://localhost:5500.
-
-## Configuration
-
-The backend address is set at the top of `app.js`:
-
-```js
-const API_URL = "http://localhost:3000/api/todos";
+```bash
+cd backend
+npm start
 ```
 
-Change it if your backend runs on a different port or host.
+Open **http://localhost:3000**.
+
+Run `npm run build` again whenever you change the frontend, then refresh the page.
+
+## Scripts
+
+| Command           | What it does                                   |
+| ----------------- | ---------------------------------------------- |
+| `npm run dev`     | Start the dev server on http://localhost:5173  |
+| `npm run build`   | Build the app into `dist/`                     |
+| `npm run preview` | Preview the built app locally                  |
 
 ## Files
 
-| File         | Purpose                                         |
-| ------------ | ----------------------------------------------- |
-| `index.html` | Page structure                                  |
-| `style.css`  | Styling                                         |
-| `app.js`     | Calls the API and draws the todo list           |
+| File                | Purpose                                          |
+| ------------------- | ------------------------------------------------ |
+| `index.html`        | Page shell that loads the React app              |
+| `vite.config.js`    | Vite settings, including the `/api` proxy        |
+| `src/main.jsx`      | Starts React and renders `<App />`               |
+| `src/App.jsx`       | The todo list: state, form and API calls         |
+| `src/TodoItem.jsx`  | A single todo row (checkbox, title, delete)      |
+| `src/index.css`     | Styling                                          |
 
 ## Troubleshooting
 
-- **The list is empty and nothing saves:** make sure the backend is running on port 3000.
-- **"Failed to fetch" in the browser console:** the backend is not running, or `API_URL` points to the wrong address.
+- **"Could not reach the server. Is the backend running?"**: start the backend on port 3000.
+- **Backend on a different port:** change the proxy target in `vite.config.js`.
+- **http://localhost:3000 shows a blank page or old version:** run `npm run build` in `frontend/`.
